@@ -10,6 +10,7 @@ const pool = process.env.DATABASE_URL
       ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: false }
     })
   : null;
+let dbReady = false;
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -45,6 +46,7 @@ async function initDb() {
       created_at TIMESTAMPTZ DEFAULT NOW()
     )
   `);
+  dbReady = true;
 }
 
 async function getProducts() {
@@ -54,10 +56,10 @@ async function getProducts() {
 }
 
 app.get("/api/health", async (_req, res) => {
-  let database = "not_configured";
-  if (pool) {
-    try { await pool.query("SELECT 1"); database = "connected"; }
-    catch (_e) { database = "error"; }
+  let database = pool ? (dbReady ? "connected" : "error") : "not_configured";
+  if (pool && dbReady) {
+    try { await pool.query("SELECT 1"); }
+    catch (_e) { database = "error"; dbReady = false; }
   }
   res.json({ ok: true, service: "V+R Optician", database, shoppingSearchConfigured: Boolean(process.env.SERPAPI_API_KEY), adminConfigured: Boolean(process.env.ADMIN_KEY) });
 });
@@ -105,8 +107,9 @@ app.get("/api/shopping-search", async (req, res) => {
 app.post("/api/enquiries", async (req, res) => {
   const { name, phone, message } = req.body || {};
   if (!name || !phone) return res.status(400).json({ error: "Naam aur mobile number zaroori hain." });
+  if (!pool || !dbReady) return res.status(503).json({ error: "Enquiry save karne ke liye database connected nahi hai. Render mein DATABASE_URL check karein." });
   try {
-    if (pool) await pool.query("INSERT INTO enquiries(customer_name, phone, message) VALUES($1,$2,$3)", [String(name).slice(0,100), String(phone).slice(0,30), String(message || "").slice(0,1000)]);
+    await pool.query("INSERT INTO enquiries(customer_name, phone, message) VALUES($1,$2,$3)", [String(name).slice(0,100), String(phone).slice(0,30), String(message || "").slice(0,1000)]);
     res.json({ ok: true, message: "Dhanyavaad! Aapki enquiry receive ho gayi." });
   } catch (_e) { res.status(500).json({ error: "Enquiry save nahi ho paayi." }); }
 });
