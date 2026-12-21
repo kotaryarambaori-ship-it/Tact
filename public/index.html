@@ -4,27 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b55">
-  <meta name="description" content="V+R Optician, Tilhapur Mod, Kaushambi. Explore eyeglass frames and sunglasses.">
+  <meta name="description" content="V+R Optician, Tilhapur Mod, Kaushambi. Explore eyewear collections, frame styles and online shopping search.">
   <title>V+R Optician | Tilhapur Mod, Kaushambi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body id="top">
   <div class="topline">CLEAR VISION, CONFIDENT YOU <span>✦</span> V+R OPTICIAN <span>✦</span> TILHAPUR MOD, KAUSHAMBI</div>
   <header class="header">
-    <a class="brand" href="#"><span class="brand-mark">V<span>+</span>R</span><span>OPTICIAN<small>SEE THE DIFFERENCE</small></span></a>
-    <nav><a href="#collections">Collections</a><a href="#why">Why V+R</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#home" aria-label="V+R Optician home"><span class="brand-mark">V<span>+</span>R</span><span>OPTICIAN<small>SEE THE DIFFERENCE</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#collections">Collections</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
     <a class="header-call" href="tel:8840729301">Call: 88407 29301</a>
   </header>
   <main>
-    <section class="hero">
+    <section class="hero" id="home">
       <div class="hero-copy">
         <div class="eyebrow">YOUR STYLE. YOUR VISION.</div>
         <h1>See the world<br><em>in your style.</em></h1>
         <p>Discover frames that feel like you. Explore everyday eyewear, sunglasses and more at V+R Optician.</p>
-        <a class="primary-btn" href="#collections">Explore collection <span>↗</span></a>
+        <div class="hero-actions"><a class="primary-btn" href="#collections">Explore collection <span>↗</span></a><a class="outline-btn" href="#contact">Visit our store</a></div>
         <div class="hero-note"><span class="dot"></span> Personal assistance at our Tilhapur Mod store</div>
       </div>
       <div class="hero-art">
@@ -35,32 +37,73 @@
       </div>
     </section>
     <div class="ticker"><div>FIND YOUR FRAME ✦ OWN YOUR LOOK ✦ EVERYDAY COMFORT ✦ FIND YOUR FRAME ✦ OWN YOUR LOOK ✦ EVERYDAY COMFORT ✦</div></div>
+
     <section class="search-section" id="search">
       <div><div class="eyebrow">FIND YOUR NEXT FAVOURITE</div><h2>Search eyewear</h2><p>Search our collection or look up online shopping options. Results appear here on this website.</p></div>
-      <form id="search-form" class="search-box"><label class="sr-only" for="search-input">Search glasses</label><span>⌕</span><input id="search-input" placeholder="Try: black frame, sunglasses..." required><button>Search <b>→</b></button></form>
-      <div class="search-tabs"><button class="tab active" data-mode="store">V+R collection</button><button class="tab" data-mode="online">Online shopping results</button></div>
+      <form id="search-form" class="search-box"><label class="sr-only" for="search-input">Search glasses</label><span>⌕</span><input id="search-input" placeholder="Try: black frame, sunglasses..." required><button type="submit">Search <b>→</b></button></form>
+      <div class="search-tabs"><button type="button" class="tab active" data-mode="store">V+R collection</button><button type="button" class="tab" data-mode="online">Online shopping results</button></div>
       <div id="search-status" class="status" aria-live="polite"></div>
       <div id="search-results" class="product-grid"></div>
     </section>
-    <section class="collections section" id="collections">
-      <div class="section-heading"><div><div class="eyebrow">MADE FOR EVERY YOU</div><h2>Explore collections</h2></div><p>From timeless classics to bold new looks, find a style that fits your day.</p></div>
-      <div class="category-grid">
-        <button class="category-card cat-men" data-category="Men"><span>01 / EVERYDAY</span><b>Men's frames</b><i>Explore ↗</i></button>
-        <button class="category-card cat-women" data-category="Women"><span>02 / ELEGANCE</span><b>Women's frames</b><i>Explore ↗</i></button>
-        <button class="category-card cat-sun" data-category="Sunglasses"><span>03 / OUTDOORS</span><b>Sunglasses</b><i>Explore ↗</i></button>
-        <button class="category-card cat-kids" data-category="Kids"><span>04 / LITTLE STARS</span><b>Kids' frames</b><i>Explore ↗</i></button>
-        <button class="category-card cat-read" data-category="Reading"><span>05 / READ ON</span><b>Reading glasses</b><i>Explore ↗</i></button>
-        <button class="category-card cat-computer" data-category="Computer"><span>06 / SCREEN TIME</span><b>Computer glasses</b><i>Explore ↗</i></button>
+
+    <section class="section services" id="services">
+      <div class="section-heading"><div><div class="eyebrow">HOW WE CAN HELP</div><h2>Our services</h2></div><p>Explore eyewear options and ask our team about the service you need. Availability can be confirmed at the store.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><span>01</span><div class="service-icon">◉</div><h3>Frame selection</h3><p>Explore frame shapes, colours and styles for everyday use.</p><a href="#collections">Explore frames ↗</a></article>
+        <article class="service-card"><span>02</span><div class="service-icon">✧</div><h3>Lens guidance</h3><p>Discuss lens options and prescription requirements with the store team.</p><a href="#contact">Ask about lenses ↗</a></article>
+        <article class="service-card"><span>03</span><div class="service-icon">☼</div><h3>Sun glasses</h3><p>Browse sunglass styles and ask about lens protection details.</p><a href="#collections">View sunglasses ↗</a></article>
+        <article class="service-card"><span>04</span><div class="service-icon">⌕</div><h3>Online product search</h3><p>Search eyewear options online and view available seller details.</p><a href="#search">Search products ↗</a></article>
       </div>
     </section>
+
+    <section class="section collections" id="collections">
+      <div class="section-heading"><div><div class="eyebrow">MADE FOR EVERY YOU</div><h2>Explore collections</h2></div><p>From timeless classics to bold new looks, find a style that fits your day.</p></div>
+      <div class="category-grid">
+        <button type="button" class="category-card cat-men" data-category="Men"><span>01 / EVERYDAY</span><b>Men's frames</b><i>Explore ↗</i></button>
+        <button type="button" class="category-card cat-women" data-category="Women"><span>02 / ELEGANCE</span><b>Women's frames</b><i>Explore ↗</i></button>
+        <button type="button" class="category-card cat-sun" data-category="Sunglasses"><span>03 / OUTDOORS</span><b>Sunglasses</b><i>Explore ↗</i></button>
+        <button type="button" class="category-card cat-kids" data-category="Kids"><span>04 / LITTLE STARS</span><b>Kids' frames</b><i>Explore ↗</i></button>
+        <button type="button" class="category-card cat-read" data-category="Reading"><span>05 / READ ON</span><b>Reading glasses</b><i>Explore ↗</i></button>
+        <button type="button" class="category-card cat-computer" data-category="Computer"><span>06 / SCREEN TIME</span><b>Computer glasses</b><i>Explore ↗</i></button>
+      </div>
+    </section>
+
     <section class="featured section">
       <div class="section-heading"><div><div class="eyebrow">A FEW STYLES TO EXPLORE</div><h2>Featured eyewear</h2></div><span class="sample-note">Illustrative sample items — confirm stock and prices in store.</span></div>
       <div id="featured-products" class="product-grid"></div>
     </section>
-    <section class="why section" id="why"><div class="why-art"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=900" alt="Eyewear close-up"><span>LOOK GOOD.<br>FEEL GREAT.</span></div><div class="why-copy"><div class="eyebrow">A FRIENDLY LOCAL OPTICIAN</div><h2>Good vision.<br><em>Good feeling.</em></h2><p>Visit us to explore frame styles and discuss lens options. Our team can help you find a comfortable look for everyday life.</p><div class="promise"><span>✦</span><div><b>Find your fit</b><small>Explore different shapes and styles.</small></div></div><div class="promise"><span>✦</span><div><b>Ask about lenses</b><small>Discuss lens choices and prescription needs in store.</small></div></div><a class="text-link" href="#contact">Visit V+R Optician ↗</a></div></section>
-    <section class="contact section" id="contact"><div class="contact-copy"><div class="eyebrow">COME SAY HELLO</div><h2>Let's find your<br><em>perfect frame.</em></h2><p>Visit V+R Optician at Tilhapur Mod, Kaushambi. Main residence: Rajrupour, Prayagraj.</p><div class="contact-detail"><span>⌖</span><div><b>Find our store</b><small>Tilhapur Mod, Kaushambi, Uttar Pradesh</small></div></div><div class="contact-detail"><span>☎</span><div><b>Call us</b><small>88407 29301</small></div></div><div class="contact-actions"><a class="primary-btn" href="tel:8840729301">Call the store ↗</a><a class="whatsapp-btn" href="https://wa.me/918840729301?text=Namaste%20V%2BR%20Optician%2C%20mujhe%20chashme%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">☏ WhatsApp</a></div></div><form id="enquiry-form" class="enquiry-card"><h3>Send an enquiry</h3><p>Leave your details and we'll get back to you.</p><label>Your name<input name="name" required placeholder="Enter your name"></label><label>Mobile number<input name="phone" required inputmode="tel" placeholder="Enter mobile number"></label><label>How can we help?<textarea name="message" rows="3" placeholder="Tell us what you are looking for"></textarea></label><button class="primary-btn">Send enquiry ↗</button><div id="enquiry-status" class="status" aria-live="polite"></div></form></section>
+
+    <section class="section about" id="about">
+      <div class="about-copy"><div class="eyebrow">GET TO KNOW US</div><h2>About <em>V+R Optician</em></h2><p>V+R Optician welcomes you to explore eyewear styles at Tilhapur Mod, Kaushambi. Whether you are looking for everyday frames, sunglasses or want to discuss lens options, contact or visit the store for assistance.</p><div class="about-points"><div><b>Local store</b><small>Tilhapur Mod, Kaushambi</small></div><div><b>Personal assistance</b><small>Ask about styles and lens choices</small></div><div><b>Online discovery</b><small>Search eyewear from this website</small></div></div><a class="text-link" href="#contact">Get in touch ↗</a></div>
+      <div class="about-art"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=900" alt="Eyeglasses close-up"><div class="about-stamp">V+R<br>SEE THE<br>DIFFERENCE</div></div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="section-heading"><div><div class="eyebrow">A LOOK AT EYEWEAR</div><h2>Style gallery</h2></div><p>Browse eyewear inspiration. Product photos are illustrative; ask the store to confirm actual designs and availability.</p></div>
+      <div class="gallery-grid">
+        <a href="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1200" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700" alt="Eyeglasses style inspiration"><span>Everyday frames ↗</span></a>
+        <a href="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=700" alt="Modern glasses style inspiration"><span>Modern eyewear ↗</span></a>
+        <a href="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=1200" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=700" alt="Sunglasses style inspiration"><span>Sun styles ↗</span></a>
+        <a href="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=1200" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=700" alt="Eyewear close-up inspiration"><span>Frame details ↗</span></a>
+      </div>
+    </section>
+
+    <section class="why section" id="why"><div class="why-art"><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=900" alt="Eyewear close-up"><span>LOOK GOOD.<br>FEEL GREAT.</span></div><div class="why-copy"><div class="eyebrow">A FRIENDLY LOCAL OPTICIAN</div><h2>Good vision.<br><em>Good feeling.</em></h2><p>Visit us to explore frame styles and discuss lens options. Our team can help you find a comfortable look for everyday life.</p><div class="promise"><span>✦</span><div><b>Find your fit</b><small>Explore different shapes and styles.</small></div></div><div class="promise"><span>✦</span><div><b>Ask about lenses</b><small>Discuss lens choices and prescription needs in store.</small></div></div><a class="text-link" href="#contact">Visit V+R Optician ↗</a></div></section>
+
+    <section class="section faq" id="faq">
+      <div class="section-heading"><div><div class="eyebrow">NEED TO KNOW?</div><h2>Frequently asked questions</h2></div><p>Some quick answers before you visit or send us a message.</p></div>
+      <div class="faq-list">
+        <details><summary>Where is V+R Optician located?</summary><p>We are at Tilhapur Mod, Kaushambi, Uttar Pradesh.</p></details>
+        <details><summary>Can I search for glasses online?</summary><p>Yes. Use the Search eyewear section to search the V+R catalogue or online shopping options. Online search needs the shopping API to be configured.</p></details>
+        <details><summary>Are all products shown in stock?</summary><p>Some catalogue and gallery images are illustrative. Please contact the store to confirm actual stock, price and availability.</p></details>
+        <details><summary>Can I ask about lens options?</summary><p>Yes. Send an enquiry or call the store to discuss your requirements.</p></details>
+        <details><summary>How can I contact the store?</summary><p>Call 88407 29301 or use the WhatsApp button on this page.</p></details>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact"><div class="contact-copy"><div class="eyebrow">COME SAY HELLO</div><h2>Let's find your<br><em>perfect frame.</em></h2><p>Visit V+R Optician at Tilhapur Mod, Kaushambi. Main residence: Rajrupour, Prayagraj.</p><div class="contact-detail"><span>⌖</span><div><b>Find our store</b><small>Tilhapur Mod, Kaushambi, Uttar Pradesh</small></div></div><div class="contact-detail"><span>☎</span><div><b>Call us</b><small>88407 29301</small></div></div><div class="contact-actions"><a class="primary-btn" href="tel:8840729301">Call the store ↗</a><a class="whatsapp-btn" href="https://wa.me/918840729301?text=Namaste%20V%2BR%20Optician%2C%20mujhe%20chashme%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">☏ WhatsApp</a></div></div><form id="enquiry-form" class="enquiry-card"><h3>Send an enquiry</h3><p>Leave your details and we'll get back to you.</p><label>Your name<input name="name" required placeholder="Enter your name"></label><label>Mobile number<input name="phone" required inputmode="tel" placeholder="Enter mobile number"></label><label>How can we help?<textarea name="message" rows="3" placeholder="Tell us what you are looking for"></textarea></label><button class="primary-btn" type="submit">Send enquiry ↗</button><div id="enquiry-status" class="status" aria-live="polite"></div></form></section>
   </main>
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">V<span>+</span>R</span><span>OPTICIAN<small>SEE THE DIFFERENCE</small></span></a><span>© 2026 V+R Optician · Tilhapur Mod, Kaushambi</span><a href="#top">Back to top ↑</a></footer>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">V<span>+</span>R</span><span>OPTICIAN<small>SEE THE DIFFERENCE</small></span></a><span>© 2026 V+R Optician · Tilhapur Mod, Kaushambi</span><div class="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><a href="#top">Back to top ↑</a></footer>
   <a class="float-wa" href="https://wa.me/918840729301" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
   <script src="/app.js"></script>
 </body>
