@@ -5,7 +5,7 @@ const money = value => typeof value === "number" ? "₹" + value.toLocaleString(
 function productCard(product, online = false) {
   const image = online ? product.thumbnail : product.image;
   const title = String(online ? product.title : product.name || "Eyewear");
-  const price = online ? product.price : money(Number(product.price));
+  const price = online ? product.price : (typeof product.price === "number" ? money(product.price) : (product.price || "Price on request"));
   const orderText = `Namaste V+R Optician, mujhe ${title} ke baare mein jankari/order chahiye. Price: ${price || "Please confirm"}.`;
   const orderLink = `https://wa.me/918840729301?text=${encodeURIComponent(orderText)}`;
   return `<article class="product-card">
