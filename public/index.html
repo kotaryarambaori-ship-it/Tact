@@ -81,6 +81,18 @@
 
     <section class="section gallery" id="gallery">
       <div class="section-heading"><div><div class="eyebrow">A LOOK AT EYEWEAR</div><h2>Style gallery</h2></div><p>Browse eyewear inspiration. Product photos are illustrative; ask the store to confirm actual designs and availability.</p></div>
+      <form id="gallery-upload-form" class="gallery-upload">
+        <h3>Apni photo Gallery mein jodein</h3>
+        <p>Phone ki Gallery se photo chunein. Upload hone ke baad photo website par sabko dikhegi.</p>
+        <label for="gallery-admin-key">Admin key</label>
+        <input id="gallery-admin-key" type="password" autocomplete="current-password" placeholder="Website admin key" required>
+        <label for="gallery-photo-file">Phone se photo chunein</label>
+        <input id="gallery-photo-file" type="file" accept="image/*" required>
+        <button class="primary-btn" type="submit">Photo upload karein ↗</button>
+        <div id="gallery-upload-status" class="status" aria-live="polite"></div>
+      </form>
+      <h3 class="uploaded-gallery-title">Aapki upload ki hui photos</h3>
+      <div id="uploaded-gallery" class="gallery-grid"></div>
       <div class="gallery-grid">
         <a href="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1200" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700" alt="Eyeglasses style inspiration"><span>Everyday frames ↗</span></a>
         <a href="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=700" alt="Modern glasses style inspiration"><span>Modern eyewear ↗</span></a>
