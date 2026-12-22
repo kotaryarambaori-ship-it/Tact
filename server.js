@@ -59,7 +59,7 @@ async function initDb() {
 
 async function getProducts() {
   if (!pool) return sampleProducts;
-  const { rows } = await pool.query("SELECT id, name, category, price, image, description FROM products ORDER BY created_at DESC");
+  const { rows } = await pool.query("SELECT id, name, category, price_label AS price, image, description FROM products WHERE active IS TRUE ORDER BY created_at DESC");
   return rows.length ? rows : sampleProducts;
 }
 
@@ -166,7 +166,8 @@ app.post("/api/admin/products", async (req, res) => {
   const { name, category, price, image, description } = req.body || {};
   if (!name || !category || !Number.isFinite(Number(price))) return res.status(400).json({ error: "Name, category aur valid price zaroori hain." });
   try {
-    const { rows } = await pool.query("INSERT INTO products(name,category,price,image,description) VALUES($1,$2,$3,$4,$5) RETURNING *", [String(name).slice(0,150), String(category).slice(0,60), Number(price), String(image || ""), String(description || "")]);
+    const priceLabel = "₹" + Number(price).toLocaleString("en-IN");
+    const { rows } = await pool.query("INSERT INTO products(name,category,price_label,image,description,active) VALUES($1,$2,$3,$4,$5,true) RETURNING id,name,category,price_label AS price,image,description", [String(name).slice(0,150), String(category).slice(0,60), priceLabel, String(image || ""), String(description || "")]);
     res.status(201).json(rows[0]);
   } catch (_e) { res.status(500).json({ error: "Product save nahi hua." }); }
 });
