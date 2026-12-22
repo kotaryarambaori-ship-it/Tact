@@ -114,9 +114,33 @@
       </div>
     </section>
 
+    <section class="section admin-section" id="admin">
+      <div class="section-heading"><div><div class="eyebrow">STORE OWNER TOOLS</div><h2>Admin panel</h2></div><p>Yahan se apne chashme website par jodein aur customer enquiries dekhein. Sirf admin key se access milega.</p></div>
+      <div class="admin-card">
+        <label for="admin-key">Admin key</label>
+        <input id="admin-key" type="password" autocomplete="current-password" placeholder="Render wali ADMIN_KEY yahan likhein">
+        <form id="admin-product-form" class="admin-product-form">
+          <h3>Naya product jodein</h3>
+          <label>Product ka naam<input name="name" required placeholder="Jaise Black frame"></label>
+          <label>Category<select name="category" required><option value="Men">Men</option><option value="Women">Women</option><option value="Sunglasses">Sunglasses</option><option value="Kids">Kids</option><option value="Reading">Reading</option><option value="Computer">Computer</option><option value="Other">Other</option></select></label>
+          <label>Price (₹)<input name="price" type="number" min="0" step="0.01" required placeholder="899"></label>
+          <label>Photo URL (optional)<input name="image" type="url" placeholder="https://..."></label>
+          <label>Details (optional)<textarea name="description" rows="2" placeholder="Frame ki jankari"></textarea></label>
+          <button class="primary-btn" type="submit">Product save karein ↗</button>
+          <div id="admin-product-status" class="status" aria-live="polite"></div>
+        </form>
+        <div class="admin-enquiries">
+          <h3>Customer enquiries</h3>
+          <button id="load-enquiries" class="outline-btn" type="button">Enquiries dekhein ↻</button>
+          <div id="admin-enquiry-status" class="status" aria-live="polite"></div>
+          <div id="admin-enquiry-list"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact section" id="contact"><div class="contact-copy"><div class="eyebrow">COME SAY HELLO</div><h2>Let's find your<br><em>perfect frame.</em></h2><p>Visit V+R Optician at Tilhapur Mod, Kaushambi. Main residence: Rajrupour, Prayagraj.</p><div class="contact-detail"><span>⌖</span><div><b>Find our store</b><small>Tilhapur Mod, Kaushambi, Uttar Pradesh</small></div></div><div class="contact-detail"><span>☎</span><div><b>Call us</b><small>88407 29301</small></div></div><div class="contact-actions"><a class="primary-btn" href="tel:8840729301">Call the store ↗</a><a class="whatsapp-btn" href="https://wa.me/918840729301?text=Namaste%20V%2BR%20Optician%2C%20mujhe%20chashme%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">☏ WhatsApp</a></div></div><form id="enquiry-form" class="enquiry-card"><h3>Send an enquiry</h3><p>Leave your details and we'll get back to you.</p><label>Your name<input name="name" required placeholder="Enter your name"></label><label>Mobile number<input name="phone" required inputmode="tel" placeholder="Enter mobile number"></label><label>How can we help?<textarea name="message" rows="3" placeholder="Tell us what you are looking for"></textarea></label><button class="primary-btn" type="submit">Send enquiry ↗</button><div id="enquiry-status" class="status" aria-live="polite"></div></form></section>
   </main>
-  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">V<span>+</span>R</span><span>OPTICIAN<small>SEE THE DIFFERENCE</small></span></a><span>© 2026 V+R Optician · Tilhapur Mod, Kaushambi</span><div class="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><a href="#top">Back to top ↑</a></footer>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">V<span>+</span>R</span><span>OPTICIAN<small>SEE THE DIFFERENCE</small></span></a><span>© 2026 V+R Optician · Tilhapur Mod, Kaushambi</span><div class="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#admin">Admin</a><a href="#contact">Contact</a></div><a href="#top">Back to top ↑</a></footer>
   <a class="float-wa" href="https://wa.me/918840729301" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
   <script src="/app.js"></script>
 </body>
