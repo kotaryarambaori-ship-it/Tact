@@ -125,3 +125,81 @@ fetch("/owner-banner.b64")
     if (image && encoded.trim()) image.src = "data:image/jpeg;base64," + encoded.trim();
   })
   .catch(error => console.error("Owner photo could not be loaded:", error));
+
+
+// Owner photo gallery: uploaded images are stored in the connected PostgreSQL database.
+async function loadGalleryPhotos() {
+  const gallery = $("#uploaded-gallery");
+  if (!gallery) return;
+  try {
+    const response = await fetch("/api/gallery");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Gallery load nahi hui.");
+    gallery.replaceChildren();
+    data.photos.forEach(photo => {
+      const link = document.createElement("a");
+      link.href = photo.image;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const img = document.createElement("img");
+      img.src = photo.image;
+      img.alt = photo.name || "V+R Optician uploaded photo";
+      img.loading = "lazy";
+      const caption = document.createElement("span");
+      caption.textContent = photo.name || "Uploaded photo ↗";
+      link.append(img, caption);
+      gallery.append(link);
+    });
+    if (!data.photos.length) gallery.innerHTML = "<p>Abhi koi photo upload nahi hui hai.</p>";
+  } catch (error) {
+    gallery.textContent = error.message || "Photos load nahi hui.";
+  }
+}
+
+const galleryForm = $("#gallery-upload-form");
+if (galleryForm) galleryForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const fileInput = $("#gallery-photo-file");
+  const key = $("#gallery-admin-key").value.trim();
+  const file = fileInput.files && fileInput.files[0];
+  const status = $("#gallery-upload-status");
+  if (!file || !key) { status.textContent = "Admin key aur photo dono chunein."; return; }
+  if (!file.type.startsWith("image/")) { status.textContent = "Kripya image file chunein."; return; }
+  if (file.size > 12 * 1024 * 1024) { status.textContent = "Photo 12 MB se chhoti honi chahiye."; return; }
+  const submit = galleryForm.querySelector("button[type='submit']");
+  submit.disabled = true;
+  status.textContent = "Photo taiyar ho rahi hai...";
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1400 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Photo compress nahi hui.")), "image/jpeg", 0.76));
+    const image = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Photo read nahi hui."));
+      reader.readAsDataURL(blob);
+    });
+    status.textContent = "Website par upload ho raha hai...";
+    const response = await fetch("/api/gallery", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-key": key },
+      body: JSON.stringify({ name: file.name.replace(/\.[^.]+$/, "").slice(0, 100), image })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Photo upload nahi hui.");
+    status.textContent = "Photo website par upload ho gayi!";
+    galleryForm.reset();
+    await loadGalleryPhotos();
+  } catch (error) {
+    status.textContent = error.message || "Upload mein dikkat aayi.";
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+loadGalleryPhotos();
