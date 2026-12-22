@@ -45,3 +45,21 @@
 #uploaded-gallery:empty{display:none}
 #uploaded-gallery a{height:220px}
 @media(max-width:760px){.gallery-upload{padding:18px}.gallery-upload input{font-size:13px}#uploaded-gallery a{height:165px}}
+
+
+/* Admin product catalogue and enquiry dashboard */
+.admin-section{background:#f6faf8}
+.admin-card{max-width:850px;margin:auto;padding:26px;background:#fff;border:1px solid #dce9e4;border-radius:7px;box-shadow:0 12px 30px #123b4b0b}
+.admin-card>label,.admin-product-form label{display:block;font-size:12px;font-weight:700;margin:13px 0}
+.admin-card input,.admin-card select,.admin-card textarea{display:block;width:100%;min-height:45px;margin-top:7px;padding:11px;border:1px solid #d5e3df;border-radius:4px;background:#fff;font:inherit}
+.admin-product-form{margin-top:25px;padding-top:22px;border-top:1px solid #e3ece8}
+.admin-product-form h3,.admin-enquiries h3{font:700 21px Outfit;margin-bottom:12px}
+.admin-product-form button{min-height:46px;margin-top:8px}
+.admin-enquiries{margin-top:30px;padding-top:22px;border-top:1px solid #e3ece8}
+.admin-enquiry-item{padding:14px;margin-top:10px;border:1px solid #e0ebe6;border-radius:5px;background:#fbfdfc}
+.admin-enquiry-item b,.admin-enquiry-item small{display:block}
+.admin-enquiry-item p{margin:7px 0;color:var(--muted);font-size:13px}
+.admin-enquiry-item small{color:#71827e;font-size:11px}
+.product-order{display:inline-flex;margin-top:10px;padding:10px 12px;background:#e8f8ef;color:#08783c;border-radius:4px;font-size:11px;font-weight:800}
+.product-order:hover{background:#d5f2e2}
+@media(max-width:760px){.admin-card{padding:18px}.admin-product-form label,.admin-card>label{font-size:13px}}
