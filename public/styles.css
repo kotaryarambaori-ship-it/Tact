@@ -33,3 +33,15 @@
 .owner-banner{width:100%;background:#fff;text-align:center;overflow:hidden}
 .owner-banner img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;margin:0 auto}
 @media(max-width:760px){.owner-banner img{max-height:none;width:100%;height:auto;object-fit:contain}}
+
+/* Gallery photo upload controls */
+.gallery-upload{max-width:620px;margin:0 0 35px;padding:24px;background:#fff;border:1px solid #dce9e4;border-radius:8px;box-shadow:0 12px 30px #123b4b0b}
+.gallery-upload h3,.uploaded-gallery-title{font:700 21px Outfit;margin:0 0 10px;color:var(--navy)}
+.gallery-upload p{font-size:13px;color:var(--muted);line-height:1.6}
+.gallery-upload label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}
+.gallery-upload input{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #d5e3df;border-radius:4px;background:#fff}
+.gallery-upload button{margin-top:18px;min-height:46px}
+.uploaded-gallery-title{margin:24px 0 16px}
+#uploaded-gallery:empty{display:none}
+#uploaded-gallery a{height:220px}
+@media(max-width:760px){.gallery-upload{padding:18px}.gallery-upload input{font-size:13px}#uploaded-gallery a{height:165px}}
