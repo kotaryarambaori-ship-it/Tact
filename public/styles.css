@@ -63,3 +63,102 @@
 .product-order{display:inline-flex;margin-top:10px;padding:10px 12px;background:#e8f8ef;color:#08783c;border-radius:4px;font-size:11px;font-weight:800}
 .product-order:hover{background:#d5f2e2}
 @media(max-width:760px){.admin-card{padding:18px}.admin-product-form label,.admin-card>label{font-size:13px}}
+
+
+/* V+R Optician — vibrant multicolour visual refresh */
+:root{
+ --navy:#29245f;--teal:#6552d8;--mint:#e9e5ff;--cream:#fff3e8;
+ --yellow:#ffbd59;--ink:#25284b;--muted:#66708a;
+}
+body{background:#fff;color:var(--ink)}
+.topline{background:linear-gradient(90deg,#34266f 0%,#5d45c7 35%,#087f9b 70%,#11836c 100%);color:#fff}
+.topline span{color:#ffd36e}
+.header{background:#ffffffed;border-bottom:1px solid #e9e4fb;box-shadow:0 5px 22px #29245f08}
+.brand-mark{color:#6652d8}.brand-mark span{color:#ff8a59}
+.header nav a{transition:color .2s}.header nav a:hover,.text-link:hover{color:#e36b58}
+.header-call{border-color:#d8d0fb;color:#5141b5;background:#f7f5ff}
+.header-call:hover{background:#eeeaff}
+.hero{background:linear-gradient(115deg,#f0edff 0%,#e7f8ff 52%,#fff0e4 100%)}
+.hero h1 em,.why h2 em,.contact h2 em{background:linear-gradient(90deg,#6552d8,#0799a4,#e17b4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#6652d8}
+.primary-btn{background:linear-gradient(105deg,#5b48c6,#087f9b);box-shadow:0 8px 20px #5141b52b;transition:transform .2s,box-shadow .2s}
+.primary-btn:hover{background:linear-gradient(105deg,#4736a8,#086b82);transform:translateY(-2px);box-shadow:0 12px 25px #5141b53a}
+.outline-btn{border-color:#cfc8f4;color:#5041ad;background:#fff}
+.outline-btn:hover{background:#f1eeff}
+.hero-art{background:linear-gradient(145deg,#d9d1ff,#c9f1f0 55%,#ffe0c5);border-radius:42% 42% 10px 10px}
+.sun-disc{background:linear-gradient(135deg,#ffcf72,#ff9b80);opacity:.9}
+.floating-tag{border-left:5px solid #6552d8}
+.round-stamp{background:linear-gradient(145deg,#34266f,#087f9b);box-shadow:0 10px 24px #29245f35}
+.ticker{background:linear-gradient(90deg,#ffbd59,#ff9d77,#a58cf2,#52c5c1);color:#29245f}
+.search-section{background:linear-gradient(135deg,#f1efff 0%,#eafaff 52%,#fff5e9 100%)}
+.search-box{border-color:#d8d2f5;box-shadow:0 10px 28px #41358a0d}
+.search-box>span{color:#6552d8}
+.search-box button{background:linear-gradient(100deg,#6250cf,#098b9b)}
+.tab{border-color:#d8d2f5;color:#5146a2}
+.tab.active{background:linear-gradient(100deg,#5140b8,#087f91);border-color:transparent}
+.status{color:#087c73}
+.services{background:linear-gradient(180deg,#fff 0%,#f7f5ff 100%)}
+.service-card{border:1px solid transparent;box-shadow:0 8px 22px #29245f0a}
+.service-card:nth-child(4n+1){background:#f0edff;border-color:#ded8ff}
+.service-card:nth-child(4n+2){background:#e8f9ff;border-color:#cfeefa}
+.service-card:nth-child(4n+3){background:#fff1e6;border-color:#ffe0c7}
+.service-card:nth-child(4n){background:#eaf8ef;border-color:#d2efdc}
+.service-card:nth-child(4n+1) .service-icon{background:#dcd5ff;color:#5944c1}
+.service-card:nth-child(4n+2) .service-icon{background:#cceef8;color:#087c9a}
+.service-card:nth-child(4n+3) .service-icon{background:#ffdfc6;color:#c65d36}
+.service-card:nth-child(4n) .service-icon{background:#d1f0dc;color:#168052}
+.service-card a{color:#5948bd}
+.collections{background:linear-gradient(120deg,#fff7ed,#f5f1ff 55%,#eafaff)}
+.cat-men{background:linear-gradient(135deg,#273d80,#477fc0)}
+.cat-women{background:linear-gradient(135deg,#a34f83,#e28caa)}
+.cat-sun{background:linear-gradient(135deg,#bd692f,#f0b95e)}
+.cat-kids{background:linear-gradient(135deg,#25876f,#7cc6a1)}
+.cat-read{background:linear-gradient(135deg,#5b50a6,#a49bdd)}
+.cat-computer{background:linear-gradient(135deg,#087a91,#62c4c0)}
+.category-card{box-shadow:0 10px 24px #29245f12}
+.category-card:hover{box-shadow:0 17px 30px #29245f26}
+.featured{background:linear-gradient(120deg,#fff2e7,#fff 45%,#f0edff)}
+.product-card{border-color:#e6e0f8;box-shadow:0 8px 22px #29245f0b;transition:transform .2s,box-shadow .2s}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px #29245f1b}
+.product-info small{color:#6652d8}
+.online-link{color:#087f91}
+.why{background:linear-gradient(110deg,#e9f9f5,#f0edff 55%,#fff1e6)}
+.why-art{background:linear-gradient(145deg,#c8f0e8,#d9d1ff)}
+.why-art>span{background:linear-gradient(100deg,#ffbd59,#ff987b);color:#34266f}
+.promise>span{color:#6552d8}
+.about{background:linear-gradient(120deg,#fff3e9,#f1eeff 52%,#eafaff)}
+.about-art{background:linear-gradient(145deg,#d5f2eb,#e4dcff)}
+.about-stamp{background:linear-gradient(145deg,#ffbd59,#ff9477);color:#34266f}
+.about-points>div:nth-child(3n+1){border-color:#6552d8}
+.about-points>div:nth-child(3n+2){border-color:#0799a4}
+.about-points>div:nth-child(3n){border-color:#ed8a54}
+.gallery{background:linear-gradient(120deg,#fff7ec,#f1efff)}
+.gallery-upload{border-color:#ded8fa;box-shadow:0 12px 30px #29245f10}
+.gallery-upload h3,.uploaded-gallery-title{color:#5141b5}
+.gallery-grid a{box-shadow:0 8px 22px #29245f18}
+.faq{background:linear-gradient(180deg,#fff,#eefaff)}
+.faq-list details{border-color:#e2def5}
+.faq-list summary:after{color:#6552d8}
+.admin-section{background:linear-gradient(120deg,#f1efff,#eafaff 55%,#fff3e9)}
+.admin-card{border-color:#ded8fa;box-shadow:0 14px 35px #29245f12}
+.admin-product-form,.admin-enquiries{border-color:#e7e1f8}
+.admin-enquiry-item{background:#f6f4ff;border-color:#ded8fa}
+.product-order{background:#e2f8eb;color:#087746}
+.contact{background:linear-gradient(120deg,#29245f 0%,#31558c 48%,#087d83 100%);color:#fff}
+.contact .eyebrow{color:#ffcf78}
+.contact-copy>p{color:#e1e8fa}
+.contact-detail>span{color:#ffcf78}
+.contact-detail small{color:#d7e3f2}
+.enquiry-card{border-top:5px solid #ffbd59;box-shadow:0 18px 45px #17133f35}
+.enquiry-card h3{color:#34266f}
+.enquiry-card input,.enquiry-card textarea{border-color:#ded8fa}
+.enquiry-card input:focus,.enquiry-card textarea:focus{outline:2px solid #a99bf0}
+.whatsapp-btn{background:#19a968;color:#fff;border-color:#19a968}
+.whatsapp-btn:hover{background:#128b55}
+footer{background:linear-gradient(90deg,#211b53,#263c72,#075c65);color:#e4e9fa}
+footer .brand{color:#fff}footer .brand small{color:#c7d3eb}
+footer a:hover{color:#ffcf78}
+.float-wa{background:linear-gradient(135deg,#24c66d,#078b79);box-shadow:0 8px 24px #08784a55;transition:transform .2s}
+.float-wa:hover{transform:translateY(-4px) scale(1.04)}
+input:focus,textarea:focus,select:focus{border-color:#6652d8!important;box-shadow:0 0 0 3px #6652d81b}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
