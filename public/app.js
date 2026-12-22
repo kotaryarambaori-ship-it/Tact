@@ -6,11 +6,13 @@ function productCard(product, online = false) {
   const image = online ? product.thumbnail : product.image;
   const title = String(online ? product.title : product.name || "Eyewear");
   const price = online ? product.price : money(Number(product.price));
+  const orderText = `Namaste V+R Optician, mujhe ${title} ke baare mein jankari/order chahiye. Price: ${price || "Please confirm"}.`;
+  const orderLink = `https://wa.me/918840729301?text=${encodeURIComponent(orderText)}`;
   return `<article class="product-card">
     <img src="${image || "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"}" alt="${title.replace(/["<>]/g, "")}" loading="lazy">
     <div class="product-info"><small>${online ? (product.source || "Online seller") : (product.category || "V+R collection")}</small>
     <h3>${title}</h3><div class="product-price">${price}</div>
-    ${online ? (product.link ? `<a class="online-link" href="${product.link}" target="_blank" rel="noopener">View seller details ↗</a>` : "") : `<p>${product.description || ""}</p><span class="sample-label">SAMPLE ITEM · CONFIRM IN STORE</span>`}</div>
+    ${online ? (product.link ? `<a class="online-link" href="${product.link}" target="_blank" rel="noopener">View seller details ↗</a>` : "") : `<p>${product.description || ""}</p><span class="sample-label">SAMPLE ITEM · CONFIRM IN STORE</span>`}<a class="product-order" href="${orderLink}" target="_blank" rel="noopener">WhatsApp par order / poochhein ↗</a></div>
   </article>`;
 }
 
@@ -203,3 +205,63 @@ if (galleryForm) galleryForm.addEventListener("submit", async event => {
 });
 
 loadGalleryPhotos();
+
+
+// Admin panel: product creation and enquiry viewing.
+const adminProductForm = $("#admin-product-form");
+if (adminProductForm) adminProductForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = $("#admin-product-status");
+  const key = $("#admin-key").value.trim();
+  if (!key) { status.textContent = "Pehle Admin key likhein."; return; }
+  const values = Object.fromEntries(new FormData(adminProductForm).entries());
+  status.textContent = "Product save ho raha hai...";
+  const button = adminProductForm.querySelector("button[type='submit']");
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/admin/products", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-key": key },
+      body: JSON.stringify(values)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Product save nahi hua.");
+    status.textContent = "Product save ho gaya aur website par dikhne lagega.";
+    adminProductForm.reset();
+    await loadFeatured();
+    const query = $("#search-input").value.trim();
+    if (query) runSearch(query);
+  } catch (error) { status.textContent = error.message; }
+  finally { button.disabled = false; }
+});
+
+const loadEnquiriesButton = $("#load-enquiries");
+if (loadEnquiriesButton) loadEnquiriesButton.addEventListener("click", async () => {
+  const status = $("#admin-enquiry-status");
+  const list = $("#admin-enquiry-list");
+  const key = $("#admin-key").value.trim();
+  if (!key) { status.textContent = "Pehle Admin key likhein."; return; }
+  status.textContent = "Enquiries load ho rahi hain...";
+  list.replaceChildren();
+  loadEnquiriesButton.disabled = true;
+  try {
+    const response = await fetch("/api/admin/enquiries", { headers: { "x-admin-key": key } });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Enquiries load nahi hui.");
+    if (!data.length) { status.textContent = "Abhi koi enquiry nahi hai."; return; }
+    status.textContent = data.length + " latest enquiries:";
+    data.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "admin-enquiry-item";
+      const heading = document.createElement("b");
+      heading.textContent = item.customer_name + " · " + item.phone;
+      const message = document.createElement("p");
+      message.textContent = item.message || "Message nahi diya.";
+      const date = document.createElement("small");
+      date.textContent = new Date(item.created_at).toLocaleString("en-IN");
+      card.append(heading, message, date);
+      list.append(card);
+    });
+  } catch (error) { status.textContent = error.message; }
+  finally { loadEnquiriesButton.disabled = false; }
+});
