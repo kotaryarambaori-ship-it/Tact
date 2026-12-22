@@ -12,7 +12,7 @@ const pool = process.env.DATABASE_URL
   : null;
 let dbReady = false;
 
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "8mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const sampleProducts = [
@@ -43,6 +43,14 @@ async function initDb() {
       customer_name TEXT NOT NULL,
       phone TEXT NOT NULL,
       message TEXT,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    )
+  `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS gallery_photos (
+      id SERIAL PRIMARY KEY,
+      filename TEXT NOT NULL,
+      image_data TEXT NOT NULL,
       created_at TIMESTAMPTZ DEFAULT NOW()
     )
   `);
@@ -102,6 +110,35 @@ app.get("/api/shopping-search", async (req, res) => {
     }));
     res.json({ results, total: results.length });
   } catch (_e) { res.status(502).json({ error: "Online shopping results abhi nahi mil paaye. Thodi der baad try karein." }); }
+});
+
+app.get("/api/gallery", async (_req, res) => {
+  if (!pool || !dbReady) return res.status(503).json({ error: "Gallery upload ke liye database connected nahi hai." });
+  try {
+    const { rows } = await pool.query("SELECT id, filename, image_data FROM gallery_photos ORDER BY created_at DESC LIMIT 40");
+    res.json({ photos: rows.map(row => ({ id: row.id, name: row.filename, image: "data:image/jpeg;base64," + row.image_data })) });
+  } catch (_e) { res.status(500).json({ error: "Gallery photos load nahi hui." }); }
+});
+
+app.post("/api/gallery", async (req, res) => {
+  if (!process.env.ADMIN_KEY || req.get("x-admin-key") !== process.env.ADMIN_KEY) {
+    return res.status(401).json({ error: "Admin key galat hai." });
+  }
+  if (!pool || !dbReady) return res.status(503).json({ error: "Photo save karne ke liye database connected nahi hai." });
+  const { name, image } = req.body || {};
+  if (typeof image !== "string" || !image.startsWith("data:image/jpeg;base64,")) {
+    return res.status(400).json({ error: "Valid photo select karein." });
+  }
+  const encoded = image.slice("data:image/jpeg;base64,".length);
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || encoded.length > 6 * 1024 * 1024) {
+    return res.status(413).json({ error: "Photo size zyada hai. Chhoti photo chunein." });
+  }
+  try {
+    const safeName = String(name || "V+R photo").replace(/[<>]/g, "").slice(0, 100) || "V+R photo";
+    await pool.query("INSERT INTO gallery_photos(filename, image_data) VALUES($1,$2)", [safeName, encoded]);
+    await pool.query("DELETE FROM gallery_photos WHERE id NOT IN (SELECT id FROM gallery_photos ORDER BY created_at DESC LIMIT 40)");
+    res.status(201).json({ ok: true, message: "Photo website par upload ho gayi." });
+  } catch (_e) { res.status(500).json({ error: "Photo database mein save nahi hui." }); }
 });
 
 app.post("/api/enquiries", async (req, res) => {
