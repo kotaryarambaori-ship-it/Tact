@@ -113,3 +113,15 @@ $("#enquiry-form").addEventListener("submit", async event => {
 });
 
 loadFeatured();
+
+// Load the previously supplied owner photo from a text asset, so it works on Render.
+fetch("/owner-banner.b64")
+  .then(response => {
+    if (!response.ok) throw new Error("Owner photo asset not found");
+    return response.text();
+  })
+  .then(encoded => {
+    const image = document.querySelector(".owner-banner img");
+    if (image && encoded.trim()) image.src = "data:image/jpeg;base64," + encoded.trim();
+  })
+  .catch(error => console.error("Owner photo could not be loaded:", error));
